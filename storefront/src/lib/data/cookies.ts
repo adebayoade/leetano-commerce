@@ -1,6 +1,21 @@
 import "server-only"
 import { cookies as nextCookies } from "next/headers"
 
+export const getToken = async (): Promise<string | null> => {
+  try {
+    const cookies = await nextCookies()
+    const token = cookies.get("_medusa_jwt")?.value
+
+    if (!token) {
+      return null
+    }
+
+    return token
+  } catch {
+    return null
+  }
+}
+
 export const getAuthHeaders = async (): Promise<
   { authorization: string } | {}
 > => {

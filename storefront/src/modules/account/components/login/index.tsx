@@ -3,6 +3,7 @@ import { LOGIN_VIEW } from "@modules/account/templates/login-template"
 import ErrorMessage from "@modules/checkout/components/error-message"
 import { SubmitButton } from "@modules/checkout/components/submit-button"
 import Input from "@modules/common/components/input"
+import Link from "next/link"
 import { useActionState } from "react"
 
 type Props = {
@@ -47,15 +48,22 @@ const Login = ({ setCurrentView }: Props) => {
         </SubmitButton>
       </form>
       <span className="text-center text-ui-fg-base text-small-regular mt-6">
-        Not a member?{" "}
+        Don't have an account?{" "}
         <button
           onClick={() => setCurrentView(LOGIN_VIEW.REGISTER)}
           className="underline"
           data-testid="register-button"
         >
-          Join us
+          Register
         </button>
         .
+      </span>
+      <span className="text-left text-ui-fg-base text-small-regular mt-6">
+        Having trouble signing in? Click{" "}
+        <Link href="/reset-password" className="underline">
+          here
+        </Link>{" "}
+        to reset your password
       </span>
     </div>
   )

@@ -5,9 +5,12 @@ import { StoreRegion } from "@medusajs/types"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 import CartButton from "@modules/layout/components/cart-button"
 import SideMenu from "@modules/layout/components/side-menu"
+import { retrieveCustomer } from "@lib/data/customer"
+import { getToken, isAuthenticated } from "@lib/data/cookies"
 
 export default async function Nav() {
   const regions = await listRegions().then((regions: StoreRegion[]) => regions)
+  const token = await getToken()
 
   return (
     <div className="sticky top-0 inset-x-0 z-50 group">
@@ -36,7 +39,7 @@ export default async function Nav() {
                 href="/account"
                 data-testid="nav-account-link"
               >
-                Account
+                {token ? "Account" : "Sign In / Sign Up"}
               </LocalizedClientLink>
             </div>
             <Suspense
