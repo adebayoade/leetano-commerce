@@ -6,7 +6,9 @@ import LocalizedClientLink from "@modules/common/components/localized-client-lin
 import CartButton from "@modules/layout/components/cart-button"
 import SideMenu from "@modules/layout/components/side-menu"
 import { retrieveCustomer } from "@lib/data/customer"
-import { getToken, isAuthenticated } from "@lib/data/cookies"
+import { getToken } from "@lib/data/cookies"
+import { SearchIcon } from "lucide-react"
+import Search from "@modules/layout/components/search"
 
 export default async function Nav() {
   const regions = await listRegions().then((regions: StoreRegion[]) => regions)
@@ -33,6 +35,7 @@ export default async function Nav() {
           </div>
 
           <div className="flex items-center gap-x-6 h-full flex-1 basis-0 justify-end">
+            <Search />
             <div className="hidden small:flex items-center gap-x-6 h-full">
               <LocalizedClientLink
                 className="hover:text-ui-fg-base"
